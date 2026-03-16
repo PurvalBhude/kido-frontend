@@ -20,7 +20,9 @@ const SectionHeading = ({ teal, red, sub }) => (
 );
 
 const getReconstructedVideoUrl = (url) => {
-  // if (!url) return "https://www.youtube.com/embed/UWD7FS7QVMQ?si=XPnxKFr6f0CI5eM7&autoplay=1&mute=1&controls=0&loop=1&playlist=UWD7FS7QVMQ&modestbranding=1&rel=0&playsinline=1";
+  if (!url || typeof url !== 'string') {
+    return "https://www.youtube.com/embed/UWD7FS7QVMQ?si=XPnxKFr6f0CI5eM7&autoplay=1&mute=1&controls=0&loop=1&playlist=UWD7FS7QVMQ&modestbranding=1&rel=0&playsinline=1";
+  }
 
   // Extract the 11-character YouTube video ID from various URL formats
   const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
